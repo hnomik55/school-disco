@@ -1,0 +1,12 @@
+{
+  "name": "school-disco",
+  "version": "1.0.0",
+  "description": "Сайт заказа треков для школьной дискотеки с админ-панелью диджея",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

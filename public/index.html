@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заказ трека — Школьная дискотека</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <span>Школьная дискотека</span>
+        </a>
+        <a class="nav-link" href="/dj">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Пульт DJ</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="guest-main">
+      <div class="guest-header">
+        <h1 class="guest-title">Закажи трек на дискотеку</h1>
+        <p class="guest-subtitle">Напиши исполнителя и название песни — заявка сразу прилетит диджею.</p>
+      </div>
+
+      <section class="panel" aria-label="Форма заказа трека">
+        <form id="track-form" class="form-stack" autocomplete="off">
+          <div class="field">
+            <label class="field-label" for="artist-input">Исполнитель</label>
+            <input
+              id="artist-input"
+              name="artist"
+              type="text"
+              class="field-input"
+              placeholder="Например: Miyagi & Эндшпиль"
+              maxlength="120"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="title-input">Название трека</label>
+            <input
+              id="title-input"
+              name="title"
+              type="text"
+              class="field-input"
+              placeholder="Например: I Got Love"
+              maxlength="120"
+              required
+            >
+          </div>
+
+          <button id="submit-btn" type="submit" class="btn btn-primary btn-full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span>Отправить диджею</span>
+          </button>
+        </form>
+
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+      </section>
+
+      <p id="queue-note" class="queue-note"></p>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
