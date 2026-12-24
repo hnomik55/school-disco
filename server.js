@@ -140,7 +140,7 @@ function serveStatic(res, filePath) {
     const ext = path.extname(safePath).toLowerCase();
     res.writeHead(200, {
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-      'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=300'
+      'Cache-Control': 'no-cache'
     });
     res.end(content);
   });

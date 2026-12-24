@@ -4,8 +4,78 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Заказ трека — Школьная дискотека</title>
-  <link rel="stylesheet" href="/tokens.css">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tokens.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=2">
+  <style>
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #0a0a0e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 24px;
+      opacity: 1;
+      transition: opacity 450ms ease;
+    }
+    .splash.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .splash-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+      height: 44px;
+    }
+    .splash-bar {
+      width: 7px;
+      height: 100%;
+      border-radius: 999px;
+      background-color: #c8ff2e;
+      transform-origin: bottom;
+      animation: splash-eq 0.85s ease-in-out infinite alternate;
+    }
+    .splash-bar:nth-child(2) { animation-delay: 0.15s; }
+    .splash-bar:nth-child(3) { animation-delay: 0.3s; }
+    .splash-bar:nth-child(4) { animation-delay: 0.45s; }
+    .splash-bar:nth-child(5) { animation-delay: 0.2s; }
+    .splash-text {
+      margin: 0;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f4f4f7;
+      text-align: center;
+    }
+    .splash-track {
+      width: min(260px, 75vw);
+      height: 5px;
+      border-radius: 999px;
+      background-color: #1c1c26;
+      overflow: hidden;
+    }
+    .splash-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background-color: #c8ff2e;
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: splash-progress 4.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes splash-eq {
+      0% { transform: scaleY(0.25); opacity: 0.55; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes splash-progress {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+  </style>
 </head>
 <body>
   <div id="splash" class="splash" aria-label="Загрузка">
@@ -95,6 +165,6 @@
     </main>
   </div>
 
-  <script src="/app.js"></script>
+  <script src="/app.js?v=2"></script>
 </body>
 </html>
