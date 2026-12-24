@@ -9,6 +9,7 @@ const loginError = document.getElementById('login-error');
 const logoutBtn = document.getElementById('logout-btn');
 
 const connectionStatus = document.getElementById('connection-status');
+const exportBtn = document.getElementById('export-btn');
 const soundToggle = document.getElementById('sound-toggle');
 const clearPlayedBtn = document.getElementById('clear-played-btn');
 const clearAllBtn = document.getElementById('clear-all-btn');
@@ -433,6 +434,45 @@ loginForm.addEventListener('submit', (event) => {
 });
 
 logoutBtn.addEventListener('click', logout);
+
+function downloadTracksTxt() {
+  if (tracks.length === 0) {
+    showToast('Список пуст — нечего скачивать');
+    return;
+  }
+
+  const groups = [
+    { key: '5-6', label: '=== 5–6 класс ===' },
+    { key: '7-8', label: '=== 7–8 класс ===' },
+    { key: '9-11', label: '=== 9–11 класс ===' },
+    { key: '', label: '=== Без класса ===' }
+  ];
+
+  const lines = [];
+  for (const g of groups) {
+    const items = tracks.filter((t) => (t.gradeGroup || '') === g.key);
+    if (items.length === 0) continue;
+    lines.push(g.label);
+    for (const t of items) {
+      const mark = t.status === 'played' ? '[сыграно] ' : '';
+      lines.push(`${mark}${t.artist} - ${t.title}`);
+    }
+    lines.push('');
+  }
+
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `disco-tracks-${new Date().toISOString().slice(0, 10)}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast(`Скачано треков: ${tracks.length}`);
+}
+
+exportBtn.addEventListener('click', downloadTracksTxt);
 
 soundToggle.addEventListener('click', () => {
   soundEnabled = !soundEnabled;

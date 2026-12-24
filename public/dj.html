@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Пульт диджея — Школьная дискотека</title>
-  <link rel="stylesheet" href="/tokens.css?v=5">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/tokens.css?v=6">
+  <link rel="stylesheet" href="/styles.css?v=6">
 </head>
 <body data-page="dj">
   <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
@@ -60,6 +60,7 @@
             <span id="connection-status" class="dj-meta">Подключение...</span>
           </div>
           <div class="dj-actions">
+            <button id="export-btn" type="button" class="btn btn-secondary btn-sm">Скачать .txt</button>
             <button id="sound-toggle" type="button" class="btn btn-secondary btn-sm">Звук: Выкл</button>
             <button id="clear-played-btn" type="button" class="btn btn-secondary btn-sm">Очистить сыгранные</button>
             <button id="clear-all-btn" type="button" class="btn btn-danger btn-sm">Очистить всё</button>
@@ -118,7 +119,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="/snow.js?v=5"></script>
-  <script src="/dj.js?v=5"></script>
+  <script src="/snow.js?v=6"></script>
+  <script src="/dj.js?v=6"></script>
 </body>
 </html>
