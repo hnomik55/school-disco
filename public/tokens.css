@@ -1,24 +1,24 @@
 :root {
-  --bg-page: #0a0a0e;
-  --bg-surface: #13131a;
-  --bg-elevated: #1c1c26;
-  --bg-input: #0e0e14;
-  --border-subtle: #262633;
-  --border-strong: #3a3a4d;
+  --bg-page: #071118;
+  --bg-surface: #0d1d26;
+  --bg-elevated: #142a36;
+  --bg-input: #09161e;
+  --border-subtle: #1c3847;
+  --border-strong: #2a5266;
 
-  --text-primary: #f4f4f7;
-  --text-secondary: #a4a4b8;
-  --text-muted: #6f6f85;
+  --text-primary: #eef9fa;
+  --text-secondary: #98bcc7;
+  --text-muted: #5d8391;
 
-  --accent: #c8ff2e;
-  --accent-hover: #d7ff61;
-  --accent-ink: #0a0a0e;
-  --accent-tint: rgba(200, 255, 46, 0.1);
+  --accent: #18e5d5;
+  --accent-hover: #4bf3e6;
+  --accent-ink: #04191c;
+  --accent-tint: rgba(24, 229, 213, 0.14);
 
-  --success: #36e28b;
-  --success-tint: rgba(54, 226, 139, 0.12);
-  --danger: #ff5462;
-  --danger-tint: rgba(255, 84, 98, 0.12);
+  --success: #2ee59d;
+  --success-tint: rgba(46, 229, 157, 0.14);
+  --danger: #ff5c77;
+  --danger-tint: rgba(255, 92, 119, 0.14);
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
