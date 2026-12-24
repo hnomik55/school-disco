@@ -1,3 +1,4 @@
+const splashEl = document.getElementById('splash');
 const form = document.getElementById('track-form');
 const artistInput = document.getElementById('artist-input');
 const titleInput = document.getElementById('title-input');
@@ -79,3 +80,12 @@ form.addEventListener('submit', async (event) => {
 });
 
 fetchStats();
+
+if (splashEl) {
+  setTimeout(() => {
+    splashEl.classList.add('is-hidden');
+    setTimeout(() => {
+      splashEl.remove();
+    }, 500);
+  }, 4500);
+}
