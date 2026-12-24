@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Заказ трека — Школьная дискотека</title>
-  <link rel="stylesheet" href="/tokens.css?v=3">
-  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/tokens.css?v=4">
+  <link rel="stylesheet" href="/styles.css?v=4">
   <style>
     .splash {
       position: fixed;
@@ -100,7 +100,7 @@
           </div>
 
           <div class="field">
-            <label class="field-label" for="title-input">Название трека</label>
+            <label class="field-label" for="title-input">Название песни</label>
             <input
               id="title-input"
               name="title"
@@ -111,6 +111,24 @@
               required
             >
           </div>
+
+          <fieldset class="field grade-fieldset">
+            <legend class="field-label">Для какой дискотеки</legend>
+            <div class="grade-options" role="radiogroup" aria-label="Выбор класса">
+              <label class="grade-option">
+                <input type="radio" name="gradeGroup" value="5-6" required>
+                <span>5–6 класс</span>
+              </label>
+              <label class="grade-option">
+                <input type="radio" name="gradeGroup" value="7-8" required>
+                <span>7–8 класс</span>
+              </label>
+              <label class="grade-option">
+                <input type="radio" name="gradeGroup" value="9-11" required>
+                <span>9–11 класс</span>
+              </label>
+            </div>
+          </fieldset>
 
           <button id="submit-btn" type="submit" class="btn btn-primary btn-full">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -128,6 +146,6 @@
     </main>
   </div>
 
-  <script src="/app.js?v=3"></script>
+  <script src="/app.js?v=4"></script>
 </body>
 </html>

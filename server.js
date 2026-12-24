@@ -13,6 +13,7 @@ const DATA_FILE = path.join(DATA_DIR, 'tracks.json');
 const MAX_BODY_BYTES = 16 * 1024;
 const MAX_FIELD_LEN = 120;
 const RATE_LIMIT_MS = 8000;
+const ALLOWED_GRADES = new Set(['5-6', '7-8', '9-11']);
 
 // In-memory state
 let tracks = [];
@@ -192,9 +193,13 @@ const server = http.createServer(async (req, res) => {
 
     const artist = typeof body.artist === 'string' ? body.artist.trim().replace(/\s+/g, ' ') : '';
     const title = typeof body.title === 'string' ? body.title.trim().replace(/\s+/g, ' ') : '';
+    const gradeGroup = typeof body.gradeGroup === 'string' ? body.gradeGroup.trim() : '';
 
     if (!artist || !title) {
       return sendJson(res, 400, { error: 'Укажи и исполнителя, и название трека.' });
+    }
+    if (!ALLOWED_GRADES.has(gradeGroup)) {
+      return sendJson(res, 400, { error: 'Выбери, для какой дискотеки трек (5–6, 7–8 или 9–11 класс).' });
     }
     if (artist.length > MAX_FIELD_LEN || title.length > MAX_FIELD_LEN) {
       return sendJson(res, 400, { error: `Максимум ${MAX_FIELD_LEN} символов в поле.` });
@@ -204,6 +209,7 @@ const server = http.createServer(async (req, res) => {
       id: crypto.randomUUID(),
       artist,
       title,
+      gradeGroup,
       status: 'pending',
       createdAt: new Date().toISOString()
     };

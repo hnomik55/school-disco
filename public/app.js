@@ -44,9 +44,16 @@ form.addEventListener('submit', async (event) => {
 
   const artist = artistInput.value.trim();
   const title = titleInput.value.trim();
+  const selectedGrade = form.querySelector('input[name="gradeGroup"]:checked');
+  const gradeGroup = selectedGrade ? selectedGrade.value : '';
 
   if (!artist || !title) {
-    showStatus('Заполни оба поля: исполнителя и название трека.', 'error');
+    showStatus('Заполни оба поля: исполнителя и название песни.', 'error');
+    return;
+  }
+
+  if (!gradeGroup) {
+    showStatus('Выбери, для какой дискотеки трек: 5–6, 7–8 или 9–11 класс.', 'error');
     return;
   }
 
@@ -56,7 +63,7 @@ form.addEventListener('submit', async (event) => {
     const res = await fetch('/api/tracks', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ artist, title })
+      body: JSON.stringify({ artist, title, gradeGroup })
     });
 
     const data = await res.json();
@@ -66,8 +73,10 @@ form.addEventListener('submit', async (event) => {
       return;
     }
 
-    showStatus(`Отправлено диджею: ${data.track.artist} — ${data.track.title}`, 'success');
-    form.reset();
+    const gradeLabel = `${data.track.gradeGroup.replace('-', '–')} класс`;
+    showStatus(`Отправлено диджею (${gradeLabel}): ${data.track.artist} — ${data.track.title}`, 'success');
+    artistInput.value = '';
+    titleInput.value = '';
     artistInput.focus();
     if (data.stats) {
       renderQueueCount(data.stats.pending);

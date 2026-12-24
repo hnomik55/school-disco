@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Пульт диджея — Школьная дискотека</title>
-  <link rel="stylesheet" href="/tokens.css?v=3">
-  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/tokens.css?v=4">
+  <link rel="stylesheet" href="/styles.css?v=4">
 </head>
 <body>
   <div class="page-shell">
@@ -95,6 +95,21 @@
           >
         </div>
 
+        <div class="grade-filter-bar" role="tablist" aria-label="Фильтр по дискотеке">
+          <button type="button" class="grade-tab is-active" data-grade="all" role="tab" aria-selected="true">
+            Все классы <span id="grade-count-all" class="tab-count">0</span>
+          </button>
+          <button type="button" class="grade-tab" data-grade="5-6" role="tab" aria-selected="false">
+            5–6 класс <span id="grade-count-5-6" class="tab-count">0</span>
+          </button>
+          <button type="button" class="grade-tab" data-grade="7-8" role="tab" aria-selected="false">
+            7–8 класс <span id="grade-count-7-8" class="tab-count">0</span>
+          </button>
+          <button type="button" class="grade-tab" data-grade="9-11" role="tab" aria-selected="false">
+            9–11 класс <span id="grade-count-9-11" class="tab-count">0</span>
+          </button>
+        </div>
+
         <div id="track-list" class="track-list" aria-live="polite"></div>
       </section>
     </main>
@@ -102,6 +117,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="/dj.js?v=3"></script>
+  <script src="/dj.js?v=4"></script>
 </body>
 </html>

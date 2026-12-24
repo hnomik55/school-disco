@@ -16,9 +16,14 @@ const guestUrlEl = document.getElementById('guest-url');
 const copyUrlBtn = document.getElementById('copy-url-btn');
 
 const tabButtons = document.querySelectorAll('.tab-btn');
+const gradeTabButtons = document.querySelectorAll('.grade-tab');
 const countPending = document.getElementById('count-pending');
 const countPlayed = document.getElementById('count-played');
 const countAll = document.getElementById('count-all');
+const gradeCountAll = document.getElementById('grade-count-all');
+const gradeCount56 = document.getElementById('grade-count-5-6');
+const gradeCount78 = document.getElementById('grade-count-7-8');
+const gradeCount911 = document.getElementById('grade-count-9-11');
 const searchInput = document.getElementById('search-input');
 const trackList = document.getElementById('track-list');
 const toastEl = document.getElementById('toast');
@@ -26,6 +31,7 @@ const toastEl = document.getElementById('toast');
 let currentPin = sessionStorage.getItem(STORAGE_KEY) || '';
 let tracks = [];
 let activeFilter = 'pending';
+let activeGrade = 'all';
 let soundEnabled = false;
 let eventSource = null;
 let toastTimer = null;
@@ -96,22 +102,42 @@ function formatTime(isoString) {
   }
 }
 
+function formatGrade(gradeGroup) {
+  if (gradeGroup === '5-6') return '5–6 класс';
+  if (gradeGroup === '7-8') return '7–8 класс';
+  if (gradeGroup === '9-11') return '9–11 класс';
+  return '';
+}
+
 function updateCounts() {
-  const pending = tracks.filter((t) => t.status === 'pending').length;
-  const played = tracks.filter((t) => t.status === 'played').length;
+  const byGrade = activeGrade === 'all'
+    ? tracks
+    : tracks.filter((t) => t.gradeGroup === activeGrade);
+  const pending = byGrade.filter((t) => t.status === 'pending').length;
+  const played = byGrade.filter((t) => t.status === 'played').length;
   countPending.textContent = String(pending);
   countPlayed.textContent = String(played);
-  countAll.textContent = String(tracks.length);
+  countAll.textContent = String(byGrade.length);
+
+  const byStatus = activeFilter === 'all'
+    ? tracks
+    : tracks.filter((t) => t.status === activeFilter);
+  gradeCountAll.textContent = String(byStatus.length);
+  gradeCount56.textContent = String(byStatus.filter((t) => t.gradeGroup === '5-6').length);
+  gradeCount78.textContent = String(byStatus.filter((t) => t.gradeGroup === '7-8').length);
+  gradeCount911.textContent = String(byStatus.filter((t) => t.gradeGroup === '9-11').length);
 }
 
 function getFilteredTracks() {
   const query = searchInput.value.trim().toLowerCase();
   return tracks.filter((t) => {
     if (activeFilter !== 'all' && t.status !== activeFilter) return false;
+    if (activeGrade !== 'all' && t.gradeGroup !== activeGrade) return false;
     if (!query) return true;
     return (
       t.artist.toLowerCase().includes(query) ||
-      t.title.toLowerCase().includes(query)
+      t.title.toLowerCase().includes(query) ||
+      formatGrade(t.gradeGroup).toLowerCase().includes(query)
     );
   });
 }
@@ -168,11 +194,23 @@ function renderTracks() {
 
     line.append(artistSpan, sepSpan, titleSpan);
 
-    const timeEl = document.createElement('div');
+    const metaRow = document.createElement('div');
+    metaRow.className = 'track-meta-row';
+
+    const gradeText = formatGrade(track.gradeGroup);
+    if (gradeText) {
+      const badge = document.createElement('span');
+      badge.className = 'grade-badge';
+      badge.textContent = gradeText;
+      metaRow.appendChild(badge);
+    }
+
+    const timeEl = document.createElement('span');
     timeEl.className = 'track-time';
     timeEl.textContent = `Отправлено в ${formatTime(track.createdAt)}`;
+    metaRow.appendChild(timeEl);
 
-    info.append(line, timeEl);
+    info.append(line, metaRow);
 
     const buttons = document.createElement('div');
     buttons.className = 'track-buttons';
@@ -415,6 +453,18 @@ for (const btn of tabButtons) {
   btn.addEventListener('click', () => {
     activeFilter = btn.dataset.filter;
     for (const b of tabButtons) {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
+    }
+    renderTracks();
+  });
+}
+
+for (const btn of gradeTabButtons) {
+  btn.addEventListener('click', () => {
+    activeGrade = btn.dataset.grade;
+    for (const b of gradeTabButtons) {
       const active = b === btn;
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-selected', String(active));
